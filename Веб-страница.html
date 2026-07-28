@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Генератор идей для постов</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --cream: #FAF3EB;
+      --beige: #E8D5C4;
+      --beige-dark: #D4B896;
+      --coffee: #6B4423;
+      --chocolate: #4A3228;
+      --chocolate-dark: #2C1810;
+      --caramel: #C8956C;
+      --mocha-light: #A67B5B;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(145deg, #F5E6D3 0%, #E8D5C4 40%, #D4B896 100%);
+      color: var(--chocolate-dark);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Декоративные «пятна» на фоне */
+    .bg-blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.45;
+      pointer-events: none;
+      animation: float 8s ease-in-out infinite;
+    }
+
+    .bg-blob--1 {
+      width: 320px;
+      height: 320px;
+      background: var(--coffee);
+      top: -80px;
+      right: -60px;
+      animation-delay: 0s;
+    }
+
+    .bg-blob--2 {
+      width: 280px;
+      height: 280px;
+      background: var(--caramel);
+      bottom: -60px;
+      left: -80px;
+      animation-delay: -3s;
+    }
+
+    .bg-blob--3 {
+      width: 200px;
+      height: 200px;
+      background: var(--chocolate);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation-delay: -5s;
+      opacity: 0.2;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-20px) scale(1.05); }
+    }
+
+    .container {
+      background: linear-gradient(160deg, var(--cream) 0%, #F0E4D8 100%);
+      border-radius: 24px;
+      box-shadow:
+        0 20px 60px rgba(44, 24, 16, 0.15),
+        0 0 0 1px rgba(107, 68, 35, 0.08);
+      padding: 48px 44px;
+      max-width: 540px;
+      width: 100%;
+      position: relative;
+      z-index: 1;
+      animation: fadeInUp 0.8s ease-out forwards;
+      opacity: 0;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 24px;
+      right: 24px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--coffee), var(--caramel), var(--mocha-light));
+      border-radius: 0 0 4px 4px;
+      animation: shimmer 3s ease-in-out infinite;
+    }
+
+    @keyframes shimmer {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+
+    .icon {
+      display: block;
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+      animation: steam 2.5s ease-in-out infinite;
+    }
+
+    @keyframes steam {
+      0%, 100% { transform: translateY(0); opacity: 0.9; }
+      50% { transform: translateY(-6px); opacity: 1; }
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 8px;
+      color: var(--chocolate-dark);
+      letter-spacing: 0.02em;
+      animation: fadeIn 1s ease-out 0.3s forwards;
+      opacity: 0;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--mocha-light);
+      font-size: 0.95rem;
+      margin-bottom: 32px;
+      animation: fadeIn 1s ease-out 0.5s forwards;
+      opacity: 0;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    li {
+      padding: 18px 22px;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, #fff 0%, var(--cream) 100%);
+      border-radius: 14px;
+      border: 1px solid rgba(107, 68, 35, 0.12);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--chocolate);
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateX(-20px);
+      animation: slideIn 0.6s ease-out forwards;
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+
+    li:nth-child(1) { animation-delay: 0.6s; }
+    li:nth-child(2) { animation-delay: 0.75s; }
+    li:nth-child(3) { animation-delay: 0.9s; }
+
+    @keyframes slideIn {
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+      background: linear-gradient(180deg, var(--coffee), var(--caramel));
+      border-radius: 14px 0 0 14px;
+      transition: width 0.35s ease;
+    }
+
+    li::after {
+      content: '→';
+      position: absolute;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%) translateX(10px);
+      opacity: 0;
+      color: var(--caramel);
+      font-size: 1.2rem;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    li:hover {
+      transform: translateX(6px) scale(1.02);
+      box-shadow: 0 8px 24px rgba(74, 50, 40, 0.12);
+      border-color: rgba(200, 149, 108, 0.4);
+    }
+
+    li:hover::before {
+      width: 8px;
+    }
+
+    li:hover::after {
+      opacity: 1;
+      transform: translateY(-50%) translateX(0);
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    .item-text {
+      padding-left: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-blob bg-blob--1"></div>
+  <div class="bg-blob bg-blob--2"></div>
+  <div class="bg-blob bg-blob--3"></div>
+
+  <div class="container">
+    <span class="icon">☕</span>
+    <h1>Генератор идей для постов</h1>
+    <p class="subtitle">Вдохновение для вашего контента</p>
+    <ul>
+      <li><span class="item-text">5 идей постов для экспериментов</span></li>
+      <li><span class="item-text">3 идеи сторис на сегодня</span></li>
+      <li><span class="item-text">Контент план на неделю</span></li>
+    </ul>
+  </div>
+</body>
+</html>
