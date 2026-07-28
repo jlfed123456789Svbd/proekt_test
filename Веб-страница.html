@@ -1,20 +1,23 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="light">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#E8D5C4">
   <title>Генератор идей для постов</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    :root {
+    :root,
+    [data-theme="light"] {
       --cream: #FAF3EB;
       --beige: #E8D5C4;
       --beige-dark: #D4B896;
@@ -23,44 +26,92 @@
       --chocolate-dark: #2C1810;
       --caramel: #C8956C;
       --mocha-light: #A67B5B;
+
+      --bg: linear-gradient(165deg, #F5E6D3 0%, #E8D5C4 45%, #D4B896 100%);
+      --bg-solid: #E8D5C4;
+      --surface: linear-gradient(160deg, #FAF3EB 0%, #F0E4D8 100%);
+      --surface-solid: #FAF3EB;
+      --card: linear-gradient(135deg, #fff 0%, #FAF3EB 100%);
+      --card-border: rgba(107, 68, 35, 0.12);
+      --text: #2C1810;
+      --text-muted: #A67B5B;
+      --accent: #6B4423;
+      --accent-soft: #C8956C;
+      --btn-bg: linear-gradient(135deg, #6B4423 0%, #4A3228 100%);
+      --btn-text: #FAF3EB;
+      --shadow: rgba(44, 24, 16, 0.15);
+      --blob-1: #6B4423;
+      --blob-2: #C8956C;
+      --blob-3: #4A3228;
+      --blob-opacity: 0.35;
+      --toggle-bg: #D4B896;
+      --toggle-knob: #FAF3EB;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    [data-theme="dark"] {
+      --bg: linear-gradient(165deg, #1A100C 0%, #2C1810 45%, #3D2418 100%);
+      --bg-solid: #2C1810;
+      --surface: linear-gradient(160deg, #3D2A1F 0%, #2C1810 100%);
+      --surface-solid: #3D2A1F;
+      --card: linear-gradient(135deg, #4A3228 0%, #3D2A1F 100%);
+      --card-border: rgba(232, 213, 196, 0.12);
+      --text: #FAF3EB;
+      --text-muted: #C8956C;
+      --accent: #C8956C;
+      --accent-soft: #E8D5C4;
+      --btn-bg: linear-gradient(135deg, #C8956C 0%, #A67B5B 100%);
+      --btn-text: #2C1810;
+      --shadow: rgba(0, 0, 0, 0.4);
+      --blob-1: #C8956C;
+      --blob-2: #6B4423;
+      --blob-3: #A67B5B;
+      --blob-opacity: 0.2;
+      --toggle-bg: #4A3228;
+      --toggle-knob: #C8956C;
+    }
+
+    html, body {
+      min-height: 100%;
     }
 
     body {
       font-family: 'Nunito', sans-serif;
-      background: linear-gradient(145deg, #F5E6D3 0%, #E8D5C4 40%, #D4B896 100%);
-      color: var(--chocolate-dark);
-      min-height: 100vh;
+      background: var(--bg);
+      background-color: var(--bg-solid);
+      color: var(--text);
+      min-height: 100dvh;
       display: flex;
       justify-content: center;
       align-items: center;
       padding: 24px;
       overflow-x: hidden;
       position: relative;
+      transition: background 0.45s ease, color 0.35s ease, background-color 0.45s ease;
     }
 
-    /* Декоративные «пятна» на фоне */
     .bg-blob {
       position: fixed;
       border-radius: 50%;
       filter: blur(60px);
-      opacity: 0.45;
+      opacity: var(--blob-opacity);
       pointer-events: none;
       animation: float 8s ease-in-out infinite;
+      transition: background 0.45s ease, opacity 0.45s ease;
     }
 
     .bg-blob--1 {
       width: 320px;
       height: 320px;
-      background: var(--coffee);
+      background: var(--blob-1);
       top: -80px;
       right: -60px;
-      animation-delay: 0s;
     }
 
     .bg-blob--2 {
       width: 280px;
       height: 280px;
-      background: var(--caramel);
+      background: var(--blob-2);
       bottom: -60px;
       left: -80px;
       animation-delay: -3s;
@@ -69,12 +120,12 @@
     .bg-blob--3 {
       width: 200px;
       height: 200px;
-      background: var(--chocolate);
+      background: var(--blob-3);
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
       animation-delay: -5s;
-      opacity: 0.2;
+      opacity: 0.15;
     }
 
     @keyframes float {
@@ -82,25 +133,29 @@
       50% { transform: translateY(-20px) scale(1.05); }
     }
 
-    .container {
-      background: linear-gradient(160deg, var(--cream) 0%, #F0E4D8 100%);
-      border-radius: 24px;
+    .app {
+      background: var(--surface);
+      background-color: var(--surface-solid);
+      border-radius: 28px;
       box-shadow:
-        0 20px 60px rgba(44, 24, 16, 0.15),
-        0 0 0 1px rgba(107, 68, 35, 0.08);
-      padding: 48px 44px;
-      max-width: 540px;
+        0 20px 60px var(--shadow),
+        0 0 0 1px var(--card-border);
+      padding: 28px 28px 32px;
+      max-width: 420px;
       width: 100%;
       position: relative;
       z-index: 1;
-      animation: fadeInUp 0.8s ease-out forwards;
+      display: flex;
+      flex-direction: column;
+      animation: fadeInUp 0.7s ease-out forwards;
       opacity: 0;
+      transition: background 0.45s ease, box-shadow 0.45s ease;
     }
 
     @keyframes fadeInUp {
       from {
         opacity: 0;
-        transform: translateY(30px);
+        transform: translateY(24px);
       }
       to {
         opacity: 1;
@@ -108,139 +163,377 @@
       }
     }
 
-    .container::before {
+    .app::before {
       content: '';
       position: absolute;
       top: 0;
-      left: 24px;
-      right: 24px;
-      height: 4px;
-      background: linear-gradient(90deg, var(--coffee), var(--caramel), var(--mocha-light));
+      left: 20px;
+      right: 20px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-soft), var(--caramel, #C8956C));
       border-radius: 0 0 4px 4px;
       animation: shimmer 3s ease-in-out infinite;
     }
 
     @keyframes shimmer {
       0%, 100% { opacity: 1; }
-      50% { opacity: 0.6; }
+      50% { opacity: 0.55; }
     }
 
-    .icon {
-      display: block;
-      text-align: center;
-      font-size: 2.5rem;
-      margin-bottom: 12px;
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      font-size: 1.6rem;
       animation: steam 2.5s ease-in-out infinite;
+      line-height: 1;
     }
 
     @keyframes steam {
-      0%, 100% { transform: translateY(0); opacity: 0.9; }
-      50% { transform: translateY(-6px); opacity: 1; }
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .brand-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .theme-toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      font-family: inherit;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .theme-toggle__track {
+      width: 52px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--toggle-bg);
+      position: relative;
+      transition: background 0.35s ease;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.15);
+    }
+
+    .theme-toggle__knob {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--toggle-knob);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      transition: transform 0.35s cubic-bezier(0.34, 1.4, 0.64, 1), background 0.35s ease;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    [data-theme="dark"] .theme-toggle__knob {
+      transform: translateX(24px);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
     }
 
     h1 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 2.2rem;
+      font-size: clamp(1.7rem, 5vw, 2.1rem);
       font-weight: 700;
-      text-align: center;
-      margin-bottom: 8px;
-      color: var(--chocolate-dark);
-      letter-spacing: 0.02em;
-      animation: fadeIn 1s ease-out 0.3s forwards;
-      opacity: 0;
+      margin-bottom: 6px;
+      color: var(--text);
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+      transition: color 0.35s ease;
     }
 
     .subtitle {
-      text-align: center;
-      color: var(--mocha-light);
-      font-size: 0.95rem;
-      margin-bottom: 32px;
-      animation: fadeIn 1s ease-out 0.5s forwards;
-      opacity: 0;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      transition: color 0.35s ease;
     }
 
-    @keyframes fadeIn {
-      to { opacity: 1; }
-    }
-
-    ul {
+    .ideas {
       list-style: none;
+      flex: 1;
+      margin-bottom: 20px;
     }
 
-    li {
-      padding: 18px 22px;
-      margin-bottom: 14px;
-      background: linear-gradient(135deg, #fff 0%, var(--cream) 100%);
-      border-radius: 14px;
-      border: 1px solid rgba(107, 68, 35, 0.12);
-      font-size: 1.05rem;
+    .idea {
+      padding: 16px 18px 16px 20px;
+      margin-bottom: 12px;
+      background: var(--card);
+      border-radius: 16px;
+      border: 1px solid var(--card-border);
+      font-size: 1rem;
       font-weight: 600;
-      color: var(--chocolate);
-      cursor: default;
+      color: var(--text);
       position: relative;
       overflow: hidden;
       opacity: 0;
-      transform: translateX(-20px);
-      animation: slideIn 0.6s ease-out forwards;
-      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+      transform: translateY(12px);
+      animation: slideIn 0.5s ease-out forwards;
+      transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease,
+        background 0.45s ease,
+        color 0.35s ease;
     }
 
-    li:nth-child(1) { animation-delay: 0.6s; }
-    li:nth-child(2) { animation-delay: 0.75s; }
-    li:nth-child(3) { animation-delay: 0.9s; }
+    .idea:nth-child(1) { animation-delay: 0.35s; }
+    .idea:nth-child(2) { animation-delay: 0.48s; }
+    .idea:nth-child(3) { animation-delay: 0.6s; }
+
+    .idea.refreshing {
+      animation: none;
+      opacity: 0;
+      transform: translateY(10px) scale(0.97);
+    }
+
+    .idea.refreshing.show {
+      animation: popIn 0.45s cubic-bezier(0.34, 1.3, 0.64, 1) forwards;
+    }
 
     @keyframes slideIn {
       to {
         opacity: 1;
-        transform: translateX(0);
+        transform: translateY(0);
       }
     }
 
-    li::before {
+    @keyframes popIn {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .idea::before {
       content: '';
       position: absolute;
       left: 0;
       top: 0;
       bottom: 0;
-      width: 5px;
-      background: linear-gradient(180deg, var(--coffee), var(--caramel));
-      border-radius: 14px 0 0 14px;
-      transition: width 0.35s ease;
+      width: 4px;
+      background: linear-gradient(180deg, var(--accent), var(--accent-soft));
+      border-radius: 16px 0 0 16px;
     }
 
-    li::after {
-      content: '→';
-      position: absolute;
-      right: 20px;
-      top: 50%;
-      transform: translateY(-50%) translateX(10px);
-      opacity: 0;
-      color: var(--caramel);
-      font-size: 1.2rem;
-      transition: transform 0.35s ease, opacity 0.35s ease;
-    }
-
-    li:hover {
-      transform: translateX(6px) scale(1.02);
-      box-shadow: 0 8px 24px rgba(74, 50, 40, 0.12);
-      border-color: rgba(200, 149, 108, 0.4);
-    }
-
-    li:hover::before {
-      width: 8px;
-    }
-
-    li:hover::after {
-      opacity: 1;
-      transform: translateY(-50%) translateX(0);
-    }
-
-    li:last-child {
+    .idea:last-child {
       margin-bottom: 0;
     }
 
-    .item-text {
-      padding-left: 8px;
+    .idea-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .idea-text {
+      display: block;
+      line-height: 1.35;
+      padding-right: 8px;
+    }
+
+    .actions {
+      margin-top: auto;
+    }
+
+    .generate-btn {
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      padding: 16px 20px;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--btn-text);
+      background: var(--btn-bg);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 24px var(--shadow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 54px;
+    }
+
+    .generate-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px var(--shadow);
+      filter: brightness(1.05);
+    }
+
+    .generate-btn:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    .generate-btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        110deg,
+        transparent 30%,
+        rgba(255, 255, 255, 0.25) 50%,
+        transparent 70%
+      );
+      transform: translateX(-100%);
+    }
+
+    .generate-btn.loading::after {
+      animation: shine 0.9s ease-in-out;
+    }
+
+    @keyframes shine {
+      to { transform: translateX(100%); }
+    }
+
+    .generate-btn .btn-icon {
+      display: inline-flex;
+      transition: transform 0.4s ease;
+    }
+
+    .generate-btn.loading .btn-icon {
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .generate-btn.pulse {
+      animation: btnPulse 0.5s ease;
+    }
+
+    @keyframes btnPulse {
+      0%, 100% { transform: scale(1); }
+      40% { transform: scale(0.96); }
+      70% { transform: scale(1.03); }
+    }
+
+    /* ——— Mobile app-like ——— */
+    @media (max-width: 560px) {
+      body {
+        padding: 0;
+        align-items: stretch;
+        justify-content: stretch;
+      }
+
+      .bg-blob {
+        display: none;
+      }
+
+      .app {
+        max-width: none;
+        min-height: 100dvh;
+        border-radius: 0;
+        box-shadow: none;
+        padding:
+          max(16px, env(safe-area-inset-top))
+          20px
+          calc(20px + var(--safe-bottom))
+          20px;
+        animation: none;
+        opacity: 1;
+      }
+
+      .app::before {
+        display: none;
+      }
+
+      .topbar {
+        padding-top: 4px;
+        margin-bottom: 28px;
+      }
+
+      .header {
+        text-align: left;
+        margin-bottom: 28px;
+      }
+
+      h1 {
+        font-size: 1.85rem;
+      }
+
+      .idea {
+        border-radius: 18px;
+        padding: 18px 18px 18px 22px;
+        margin-bottom: 14px;
+      }
+
+      .actions {
+        position: sticky;
+        bottom: 0;
+        padding-top: 12px;
+        padding-bottom: 4px;
+        background: linear-gradient(
+          to top,
+          var(--surface-solid) 70%,
+          transparent
+        );
+        margin-left: -4px;
+        margin-right: -4px;
+        padding-left: 4px;
+        padding-right: 4px;
+      }
+
+      .generate-btn {
+        border-radius: 18px;
+        min-height: 56px;
+        font-size: 1.08rem;
+      }
+
+      .idea:hover {
+        transform: none;
+        box-shadow: none;
+      }
+
+      .idea:active {
+        transform: scale(0.98);
+      }
+    }
+
+    @media (min-width: 561px) {
+      .idea:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 22px var(--shadow);
+        border-color: var(--accent-soft);
+      }
     }
   </style>
 </head>
@@ -249,15 +542,144 @@
   <div class="bg-blob bg-blob--2"></div>
   <div class="bg-blob bg-blob--3"></div>
 
-  <div class="container">
-    <span class="icon">☕</span>
-    <h1>Генератор идей для постов</h1>
-    <p class="subtitle">Вдохновение для вашего контента</p>
-    <ul>
-      <li><span class="item-text">5 идей постов для экспериментов</span></li>
-      <li><span class="item-text">3 идеи сторис на сегодня</span></li>
-      <li><span class="item-text">Контент план на неделю</span></li>
+  <div class="app">
+    <div class="topbar">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">☕</span>
+        <span class="brand-label">Ideas Lab</span>
+      </div>
+
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему">
+        <span class="theme-toggle__label" id="themeLabel">Светлая</span>
+        <span class="theme-toggle__track" aria-hidden="true">
+          <span class="theme-toggle__knob">☀️</span>
+        </span>
+      </button>
+    </div>
+
+    <header class="header">
+      <h1>Генератор идей для постов</h1>
+      <p class="subtitle">Вдохновение для вашего контента</p>
+    </header>
+
+    <ul class="ideas" id="ideasList">
+      <li class="idea">
+        <span class="idea-label">Эксперименты</span>
+        <span class="idea-text">5 идей постов для экспериментов</span>
+      </li>
+      <li class="idea">
+        <span class="idea-label">Сторис</span>
+        <span class="idea-text">3 идеи сторис на сегодня</span>
+      </li>
+      <li class="idea">
+        <span class="idea-label">План</span>
+        <span class="idea-text">Контент план на неделю</span>
+      </li>
     </ul>
+
+    <div class="actions">
+      <button class="generate-btn" id="generateBtn" type="button">
+        <span class="btn-icon" aria-hidden="true">✨</span>
+        <span class="btn-text">Сгенерировать идеи</span>
+      </button>
+    </div>
   </div>
+
+  <script>
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeLabel = document.getElementById('themeLabel');
+    const themeKnob = themeToggle.querySelector('.theme-toggle__knob');
+    const generateBtn = document.getElementById('generateBtn');
+    const ideasList = document.getElementById('ideasList');
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+    const packs = [
+      [
+        { label: 'Эксперименты', text: '5 идей постов для экспериментов' },
+        { label: 'Сторис', text: '3 идеи сторис на сегодня' },
+        { label: 'План', text: 'Контент план на неделю' }
+      ],
+      [
+        { label: 'Эксперименты', text: 'Пост «до / после»: разбор ошибки' },
+        { label: 'Сторис', text: 'Опрос: что вам интереснее узнать?' },
+        { label: 'План', text: '3 поста + 5 сторис на ближайшие дни' }
+      ],
+      [
+        { label: 'Эксперименты', text: 'Карусель: мифы vs факты в нише' },
+        { label: 'Сторис', text: 'Закулисье: как рождается идея' },
+        { label: 'План', text: 'Тема недели + 2 формата под неё' }
+      ],
+      [
+        { label: 'Эксперименты', text: 'Чеклист в карусели на 7 слайдов' },
+        { label: 'Сторис', text: 'Серия Q&A из 3 коротких ответов' },
+        { label: 'План', text: 'Контент-меню: эксперт / личное / оффер' }
+      ]
+    ];
+
+    let packIndex = 0;
+
+    function applyTheme(theme) {
+      root.setAttribute('data-theme', theme);
+      const isDark = theme === 'dark';
+      themeLabel.textContent = isDark ? 'Тёмная' : 'Светлая';
+      themeKnob.textContent = isDark ? '🌙' : '☀️';
+      themeMeta.setAttribute('content', isDark ? '#2C1810' : '#E8D5C4');
+      localStorage.setItem('ideas-theme', theme);
+    }
+
+    const saved = localStorage.getItem('ideas-theme');
+    applyTheme(saved === 'dark' ? 'dark' : 'light');
+
+    themeToggle.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    });
+
+    function renderIdeas(pack, animate) {
+      const items = ideasList.querySelectorAll('.idea');
+      items.forEach((item, i) => {
+        const data = pack[i];
+        if (animate) {
+          item.classList.remove('show');
+          item.classList.add('refreshing');
+        }
+        setTimeout(() => {
+          item.querySelector('.idea-label').textContent = data.label;
+          item.querySelector('.idea-text').textContent = data.text;
+          if (animate) {
+            item.style.animationDelay = `${i * 0.12}s`;
+            item.classList.add('show');
+          }
+        }, animate ? 180 + i * 80 : 0);
+      });
+
+      if (animate) {
+        setTimeout(() => {
+          items.forEach((item) => {
+            item.classList.remove('refreshing', 'show');
+            item.style.animationDelay = '';
+            item.style.opacity = '1';
+            item.style.transform = 'none';
+          });
+        }, 900);
+      }
+    }
+
+    generateBtn.addEventListener('click', () => {
+      if (generateBtn.classList.contains('loading')) return;
+
+      generateBtn.classList.add('loading', 'pulse');
+      generateBtn.querySelector('.btn-text').textContent = 'Генерируем...';
+
+      setTimeout(() => {
+        packIndex = (packIndex + 1) % packs.length;
+        renderIdeas(packs[packIndex], true);
+
+        generateBtn.classList.remove('loading', 'pulse');
+        generateBtn.querySelector('.btn-text').textContent = 'Сгенерировать идеи';
+      }, 900);
+    });
+  </script>
 </body>
 </html>
